@@ -57,7 +57,7 @@ public class PlataformaMovil : MonoBehaviour
      }
     private void OnDrawGizmos()
     {
-       if(puntoA == null || puntoB == null)
+       if(puntoA != null && puntoB != null)
         {
             Gizmos.color = Color.yellow;
             Gizmos.DrawLine(puntoA.position, puntoB.position);

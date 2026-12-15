@@ -56,7 +56,7 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     private bool saltoPendiente;
 
     private bool estaTocandoSuelo;
-    private float longitudRayCast = 1.6f;
+    private float longitudRayCast = 1.7f;
 
     private float umbralCarrera = 0.1f;
 
@@ -78,6 +78,7 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         fisica = GetComponent<Rigidbody2D>();
         renderizador = GetComponent<SpriteRenderer>();
         animador = GetComponent<Animator>();
+        efectoSonido = GetComponent<AudioSource>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -294,13 +295,22 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         fisica.position = (Vector2)spawnPoint.position;
         fisica.linearVelocity = Vector2.zero;
     }
+    public void CambiarSpawn(Transform nuevo)
+    {
+        spawnPoint = nuevo;
+    }
+    public void Rebotar(float fuerza)
+    {
+        fisica.linearVelocity = new Vector2(fisica.linearVelocity.x, 0f);
+        fisica.AddForce(Vector2.up * fuerza, ForceMode2D.Impulse);
+    }
 
     public void IncrementarPuntos(int cantidad)
     {
         // Lógica para incrementar los puntos del jugador
-        if (cantidad <= 0)
         {
-            puntuacion += 1;
+            if (cantidad <= 0) return;
+            puntuacion += cantidad;
             hud.SetPowerUps(GameObject.FindGameObjectsWithTag("PowerUp").Length);
         }
     }
@@ -315,8 +325,9 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
 
 
         hud.SetVidas(vidas);
+        ReaparecerJugador();      
 
-        if(renderizador!= null)
+        if (renderizador!= null)
         {
             renderizador.color = Color.blue;
         }
@@ -339,9 +350,9 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     {
         //Debug.Log("Juego finalizado");
         //gameObject.SetActive(false);
-        if (controlDatosJuego)
+        if (controlDatosJuego == null)
         {
-            Debug.LogError("Falta el objeto Control Datos Juego par apoder guar el resultado de la práctica", this);
+            Debug.LogError("Falta el objeto Control Datos Juego para poder guar el resultado de la práctica", this);
             return;
         }
 

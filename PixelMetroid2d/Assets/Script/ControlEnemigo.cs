@@ -14,6 +14,8 @@ public class ControlEnemigo : MonoBehaviour
 
     private bool movimientoHaciaArriba = true;
     [SerializeField] private float tolerancia = 0.01f;
+    [SerializeField] private float segundosParada = 1f;
+    private float finParada;
 
     private Rigidbody2D fisica;
 
@@ -34,9 +36,9 @@ public class ControlEnemigo : MonoBehaviour
 
     private void FixedUpdate()
     {
-       // Vector2 posicionObjetivo;
-        if (velocidad <= 0)
-            return;
+       
+        if (velocidad <= 0) return;
+        if (Time.time < finParada) return;
 
         //if(movimientoHaciaArriba)
         //{
@@ -51,27 +53,17 @@ public class ControlEnemigo : MonoBehaviour
 
         Vector2 posicionObjetivo = movimientoHaciaArriba ? posicionFinal : posicionInicial;
 
-        if(Vector2.Distance(fisica.position, posicionObjetivo)<=tolerancia)
 
+        if (Vector2.Distance(fisica.position, posicionObjetivo) <= tolerancia)
         {
-            //if (movimientoHaciaArriba)
-            //    movimientoHaciaArriba = false;
-            //else
-            //    movimientoHaciaArriba = true;
             movimientoHaciaArriba = !movimientoHaciaArriba;
-
-            posicionObjetivo = movimientoHaciaArriba ? posicionFinal : posicionInicial;
-
-            Debug.Log("Posicion Objetivo =" + posicionObjetivo);
-
-
-            
-
+            finParada = Time.time + segundosParada;
+            return;
         }
-            Vector2 siguiente = Vector2.MoveTowards(fisica.position, posicionObjetivo, velocidad * Time.fixedDeltaTime);
-        fisica.MovePosition(siguiente);
 
-        
+        fisica.MovePosition(Vector2.MoveTowards(fisica.position, posicionObjetivo, velocidad * Time.fixedDeltaTime));
+
+
     }
     private void OnCollisionEnter2D(Collision2D colision)
     {

@@ -13,6 +13,7 @@ public class ControlEnemigoDos : MonoBehaviour
 
     private Rigidbody2D fisica;
 
+
     [Header("Animacion")]
     private SpriteRenderer renderizador;
     private Animator animador;
@@ -23,7 +24,7 @@ public class ControlEnemigoDos : MonoBehaviour
     {
         fisica = GetComponent<Rigidbody2D>();
         renderizador = GetComponent<SpriteRenderer>();
-        animador = GetComponent<Animator>();
+       
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -52,16 +53,13 @@ public class ControlEnemigoDos : MonoBehaviour
     {
         //Vector2 posicionObjetivo;
 
-        if (velocidad <= 0)
-        {
-            return;
-        }
+        if(velocidad <= 0) return;
 
         Vector2 posicionObjetivo = movimientoHaciaLaDerecha ? posicionFinal : posicionInicial;
 
         if (Vector2.Distance(fisica.position, posicionObjetivo) <= tolerancia)
         {
-            movimientoHaciaLaDerecha = !movimientoHaciaLaDerecha; //si se mueve hacia un lado cambia el movimiento hacia ese lado a falso para que vaya hacia el lado contrario
+            movimientoHaciaLaDerecha = !movimientoHaciaLaDerecha;
         }
         fisica.MovePosition(Vector2.MoveTowards(fisica.position, posicionObjetivo, velocidad * Time.fixedDeltaTime));
 
@@ -71,10 +69,6 @@ public class ControlEnemigoDos : MonoBehaviour
     private void OrientarSprite()
     {
         if (renderizador == null) return;
-
-        if (movimientoHaciaLaDerecha)    // va hacia posicionFinal, ademas uso el boolean movimientoHaciaLaDerecha porque el cangrejo no usa fisica.velocity.x para moverse, sino que usa MovePosition, por lo que no puedo usar la velocidad para saber hacia donde se mueve
-            renderizador.flipX = false;
-        else                            // va hacia posicionInicial
-            renderizador.flipX = true;
+        renderizador.flipX = !movimientoHaciaLaDerecha;
     }
 }

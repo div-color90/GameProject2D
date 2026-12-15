@@ -31,7 +31,7 @@ public class ControlHUD : MonoBehaviour
 
     public void SetTiempo(int segundosRestantes)
     {
-        if (tiempoTxt != null)
+        if (tiempoTxt == null)
             return;
         int minutos = segundosRestantes / 60;
         int segundos = segundosRestantes % 60;
