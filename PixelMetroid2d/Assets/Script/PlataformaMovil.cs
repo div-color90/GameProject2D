@@ -15,6 +15,8 @@ public class PlataformaMovil : MonoBehaviour
     private Rigidbody2D fisica;
     private bool haciaB = true;
     private float tolerancia = 0.01f;
+    [SerializeField, Min(0f)] private float segundosParada = 1.5f;
+    private float finParada;
 
     private void Awake()
     {
@@ -44,17 +46,20 @@ public class PlataformaMovil : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        Vector2 destino = haciaB ? (Vector2)puntoB.position : (Vector2)puntoA.position;  
-        if(Vector2.Distance(fisica.position, destino)<= tolerancia)
+        if (puntoA == null || puntoB == null) return;
+        if (Time.time < finParada) return;   // esperando en una parada
+
+        Vector2 destino = haciaB ? (Vector2)puntoB.position : (Vector2)puntoA.position;
+
+        if (Vector2.Distance(fisica.position, destino) <= tolerancia)
         {
             haciaB = !haciaB;
-            destino = haciaB ? (Vector2)puntoB.position : (Vector2)puntoA.position;
+            finParada = Time.time + segundosParada;
+            return;
         }
-        Vector2 siguiente = Vector2.MoveTowards(fisica.position, destino, velocidad * Time.fixedDeltaTime);
 
-        fisica.MovePosition(siguiente);
-       
-     }
+        fisica.MovePosition(Vector2.MoveTowards(fisica.position, destino, velocidad * Time.fixedDeltaTime));
+    }
     private void OnDrawGizmos()
     {
        if(puntoA != null && puntoB != null)
