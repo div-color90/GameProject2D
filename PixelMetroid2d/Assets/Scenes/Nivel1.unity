@@ -10361,9 +10361,9 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: c63b0accb38b6dc42a9481839ea3b8ba, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.568
   m_Pitch: 1
   Loop: 1
   Mute: 0
@@ -17347,7 +17347,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2609788859305992933, guid: 388348697af6fae4c8a83e9c9013c6ab, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.26
+      value: 19.57
       objectReference: {fileID: 0}
     - target: {fileID: 2609788859305992933, guid: 388348697af6fae4c8a83e9c9013c6ab, type: 3}
       propertyPath: m_LocalPosition.y
