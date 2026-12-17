@@ -8,6 +8,7 @@ public class ControlPowerUp : MonoBehaviour
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!collision.CompareTag("Player")) return;
+        Debug.Log("Orbe '" + name + "' reproduce: " + (recogerSonido != null ? recogerSonido.name : "NULL"), this);
         Debug.Log("El jugador ha recogido el orbe");
 
         if (collision.gameObject.TryGetComponent(out MovimientoJugador jugador))
