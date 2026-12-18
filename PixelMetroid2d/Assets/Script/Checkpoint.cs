@@ -3,26 +3,27 @@ using UnityEngine;
 [RequireComponent(typeof(Collider2D))]
 public class Checkpoint : MonoBehaviour
 {
-    [SerializeField] private Transform puntoReaparicion;   
+    [SerializeField] private Transform puntoReaparicion;        
+    [SerializeField] private SpriteRenderer spriteQueCambiaColor;  // esto es la bandera
     [SerializeField] private Color colorActivado = Color.green;
+    [SerializeField] private Sprite spriteActivado; //imagen
 
     private bool activado;
-    private SpriteRenderer sprite;
 
     private void Awake()
     {
-        sprite = GetComponentInChildren<SpriteRenderer>();
+        if (spriteQueCambiaColor == null)
+            spriteQueCambiaColor = GetComponentInChildren<SpriteRenderer>();
     }
 
     private void OnTriggerEnter2D(Collider2D otro)
     {
-        if (activado || !otro.CompareTag("Player")) return;
-
-        if (otro.TryGetComponent(out MovimientoJugador jugador))
+        if (spriteQueCambiaColor != null)
         {
-            jugador.CambiarSpawn(puntoReaparicion != null ? puntoReaparicion : transform);
-            activado = true;
-            if (sprite != null) sprite.color = colorActivado;
+            if (spriteActivado != null)
+                spriteQueCambiaColor.sprite = spriteActivado;
+            else
+                spriteQueCambiaColor.color = colorActivado;
         }
     }
 }

@@ -96,12 +96,15 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         if(controlDatosJuego == null)
         {
             Debug.LogError("Añade Datos Juego al nivel");
+
         }
         else
         
             controlDatosJuego.ReiniciarPartida();
 
         InicializaHud();
+        foreach (GameObject g in GameObject.FindGameObjectsWithTag("PowerUp"))
+            Debug.Log("PowerUp: " + g.name + " en " + g.transform.position, g);
     }
 
     // Update is called once per frame. aqui leeo el valor y en el fixedupdate aplico la física
