@@ -16,7 +16,7 @@ public class ControlFinNivel : MonoBehaviour
         }
         ControlDatosJuegos datosJuego = ControlDatosJuegos.Instancia;
 
-        mensajeFinal.text = datosJuego.HaGanado ? "¡Has ganado!\n Puntuación obtenido: " + datosJuego.Puntuacion
+        mensajeFinal.text = datosJuego.HaGanado ? "¡Has ganado!\n Puntuación obtenida: " + datosJuego.Puntuacion
             : "Lo siento. Has perdido.";
 
 

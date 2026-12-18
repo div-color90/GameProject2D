@@ -5,7 +5,7 @@ public class PlataformaIntermitente : MonoBehaviour
 {
     [SerializeField, Min(0.1f)] private float segundosVisible = 2f;
     [SerializeField, Min(0.1f)] private float segundosOculta = 1.5f;
-    [SerializeField, Min(0f)] private float retrasoInicial = 0f;   // para desincronizar varias plataformas
+    [SerializeField, Min(0f)] private float retrasoInicial = 0f;  
     [SerializeField] private bool empiezaVisible = true;
 
     private Collider2D colisionador;
