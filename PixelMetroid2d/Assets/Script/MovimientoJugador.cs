@@ -318,7 +318,10 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         }
     }
   public void QuitarVida()
+
     {
+        Debug.Log("QuitarVida llamado desde:\n" + Environment.StackTrace);  
+      
         if (!vulnerable) return;
         vulnerable = false;
         vidas--;
