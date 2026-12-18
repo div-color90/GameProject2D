@@ -25,6 +25,15 @@ public class MovimientoJugador : MonoBehaviour // permite usar el script como co
     [SerializeField] private LayerMask capaSuelo;
 public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     [SerializeField] private Transform spawnPoint;
+    [Header("Agacharse")]
+    [SerializeField] private InputActionReference accionAgacharse;
+    [SerializeField, Range(0.3f, 0.9f)] private float alturaAgachado = 0.5f;
+    [SerializeField, Range(0.1f, 1f)] private float velocidadAgachado = 0.5f;
+
+    private CapsuleCollider2D capsula;
+    private Vector2 tamanoOriginal;
+    private Vector2 offsetOriginal;
+    private bool agachado;
 
     [Header("Puntuación")]
     [SerializeField] private int puntuacion;
@@ -79,6 +88,13 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         renderizador = GetComponent<SpriteRenderer>();
         animador = GetComponent<Animator>();
         efectoSonido = GetComponent<AudioSource>();
+
+        capsula = GetComponent<CapsuleCollider2D>();
+        if (capsula != null)
+        {
+            tamanoOriginal = capsula.size;
+            offsetOriginal = capsula.offset;
+        }
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -130,7 +146,7 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
 
         comprobarFinJuegoTiempo();
         SaltoJugador();
-
+        GestionarAgacharse();
         AnimarJugador();
         
     }
@@ -148,6 +164,42 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         {
             saltoPendiente = true;
         }
+    }
+    private void GestionarAgacharse()
+    {
+        if (capsula == null || accionAgacharse == null || accionAgacharse.action == null) return;
+
+        bool quiere = accionAgacharse.action.IsPressed() && estaTocandoSuelo;
+
+        if (quiere && !agachado)
+            Agachar();
+        else if (!quiere && agachado && HayEspacioParaLevantarse())
+            Levantar();
+    }
+
+    private void Agachar()
+    {
+        agachado = true;
+        float alturaNueva = tamanoOriginal.y * alturaAgachado;
+        float suelo = offsetOriginal.y - tamanoOriginal.y / 2f;
+        capsula.size = new Vector2(tamanoOriginal.x, alturaNueva);
+        capsula.offset = new Vector2(offsetOriginal.x, suelo + alturaNueva / 2f);
+    }
+
+    private void Levantar()
+    {
+        agachado = false;
+        capsula.size = tamanoOriginal;
+        capsula.offset = offsetOriginal;
+    }
+
+    private bool HayEspacioParaLevantarse()
+    {
+        Bounds b = capsula.bounds;
+        float extra = (tamanoOriginal.y - capsula.size.y) * Mathf.Abs(transform.lossyScale.y);
+        Vector2 centro = new Vector2(b.center.x, b.max.y + extra / 2f);
+        Vector2 tam = new Vector2(b.size.x * 0.9f, extra);
+        return Physics2D.OverlapBox(centro, tam, 0f, capaSuelo) == null;
     }
     private void comprobarFinJuegoTiempo()
     {
@@ -187,6 +239,11 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     {
         if (animador == null)
             return;
+        if (agachado)
+        {
+            animador.Play("JugadorAgachado");
+            return;
+        }
         if (!estaTocandoSuelo)
         {
             animador.Play("JugadorSaltando");
@@ -220,7 +277,11 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
             return;
         }
         accionSaltar.action.Enable();
-        
+
+        if (accionAgacharse != null && accionAgacharse.action != null)
+            accionAgacharse.action.Enable();
+
+
     }
 
     private void OnDisable()//deshabilita las acciones al desactivar el script. Así no quedan esuchando entrada cuando y ano deberían.
@@ -235,6 +296,9 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
         {
             accionSaltar.action.Disable();
         }
+
+        if (accionAgacharse != null && accionAgacharse.action != null)
+            accionAgacharse.action.Disable();
     }
 
     //Se ejecuta a intervalos fijos de tiempo, muchas veces. Se usa para aplicar física, fuerza, velocidad del rigibody.
@@ -273,7 +337,8 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     }
     private void MoverJugador()
     {
-        fisica.linearVelocity = new Vector2(entradaX.x * velocity, fisica.linearVelocity.y);
+        float factor = agachado ? velocidadAgachado : 1f;
+        fisica.linearVelocity = new Vector2(entradaX.x * velocity * factor, fisica.linearVelocity.y);
 
         if (saltoPendiente && estaTocandoSuelo)
         {
@@ -319,8 +384,7 @@ public float fuerzaImpulso = 5f; //fuerza aplicada al saltar
     }
   public void QuitarVida()
 
-    {
-        Debug.Log("QuitarVida llamado desde:\n" + Environment.StackTrace);  
+    { 
       
         if (!vulnerable) return;
         vulnerable = false;

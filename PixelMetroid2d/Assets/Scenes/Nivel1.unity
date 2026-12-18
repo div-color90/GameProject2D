@@ -690,7 +690,7 @@ Transform:
   m_GameObject: {fileID: 208905782}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.27, y: 2.23, z: 0}
+  m_LocalPosition: {x: -2.88, y: 2.15, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1488,7 +1488,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0, y: -1.0744469}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0, y: 0}
@@ -1498,7 +1498,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 20, y: 10}
+  m_Size: {x: 20, y: 7.851106}
   m_EdgeRadius: 0
 --- !u!4 &320914703
 Transform:
@@ -1553,6 +1553,9 @@ MonoBehaviour:
     m_Bits: 0
   fuerzaImpulso: 5
   spawnPoint: {fileID: 0}
+  accionAgacharse: {fileID: 0}
+  alturaAgachado: 0.5
+  velocidadAgachado: 0.5
   puntuacion: 0
   vidas: 3
   segundosInvulnerable: 1
@@ -6801,7 +6804,7 @@ Transform:
   m_GameObject: {fileID: 820317258}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.93, y: -5.93, z: 0}
+  m_LocalPosition: {x: 20.32, y: -5.93, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13495,6 +13498,9 @@ MonoBehaviour:
     m_Bits: 64
   fuerzaImpulso: 5
   spawnPoint: {fileID: 0}
+  accionAgacharse: {fileID: 0}
+  alturaAgachado: 0.5
+  velocidadAgachado: 0.5
   puntuacion: 0
   vidas: 3
   segundosInvulnerable: 1
@@ -14627,7 +14633,7 @@ Transform:
   m_GameObject: {fileID: 2017096605}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 2, z: 0}
+  m_LocalPosition: {x: -1.36, y: 2.48, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14892,6 +14898,9 @@ MonoBehaviour:
     m_Bits: 64
   fuerzaImpulso: 10
   spawnPoint: {fileID: 1577533680}
+  accionAgacharse: {fileID: 1136262270716100741, guid: b504a2ea1fe2d0d4897842ca19cc8a15, type: 3}
+  alturaAgachado: 0.5
+  velocidadAgachado: 0.5
   puntuacion: 0
   vidas: 3
   segundosInvulnerable: 1
@@ -15118,6 +15127,10 @@ PrefabInstance:
     - target: {fileID: 4151989545159411268, guid: 8aca39887ccf25646b4886d2a7f81ab9, type: 3}
       propertyPath: m_Name
       value: CangrejoSaltador
+      objectReference: {fileID: 0}
+    - target: {fileID: 4151989545159411268, guid: 8aca39887ccf25646b4886d2a7f81ab9, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4889183884284666723, guid: 8aca39887ccf25646b4886d2a7f81ab9, type: 3}
       propertyPath: m_LocalPosition.x

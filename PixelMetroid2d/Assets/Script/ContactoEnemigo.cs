@@ -28,6 +28,7 @@ public class ContactoEnemigo : MonoBehaviour
         }
         else
         {
+            Debug.Log("Daño de enemigo: " + gameObject.name, gameObject);   // TEMPORAL
             jugador.QuitarVida();
         }
     }
